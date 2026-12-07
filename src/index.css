@@ -73,12 +73,14 @@ html[data-theme="light"] {
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
-    @apply m-0 min-h-screen bg-surface-muted text-ink antialiased;
+    @apply m-0 min-h-screen overflow-x-hidden bg-surface-muted text-ink antialiased;
     font-family: var(--font-arabic);
     line-height: 1.65;
+    max-width: 100vw;
     background-image:
       radial-gradient(
         900px 420px at 100% -10%,

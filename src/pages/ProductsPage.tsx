@@ -148,8 +148,8 @@ export function ProductsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-3 sm:flex-row">
           <label className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute inset-s-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
             <input
@@ -162,7 +162,7 @@ export function ProductsPage() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="rounded-md border border-border-subtle bg-surface-elevated px-3 py-2.5 text-sm text-charcoal focus:border-brand focus:outline-none sm:w-48"
+            className="w-full rounded-md border border-border-subtle bg-surface-elevated px-3 py-2.5 text-sm text-charcoal focus:border-brand focus:outline-none sm:w-48"
           >
             <option value="all">كل الفئات</option>
             {categories.map((c) => (
@@ -174,6 +174,7 @@ export function ProductsPage() {
         </div>
         <Button
           type="button"
+          className="w-full sm:w-auto sm:self-end"
           onClick={() => {
             setEditing(null)
             setModalOpen(true)
@@ -212,10 +213,10 @@ export function ProductsPage() {
           {filtered.map((product) => (
             <article
               key={product.id}
-              className="panel-surface overflow-hidden p-4 sm:p-5"
+              className="panel-surface overflow-hidden p-4 sm:p-5 lg:p-6"
             >
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-                <div className="gold-frame size-24 shrink-0 overflow-hidden rounded-xl bg-surface-muted sm:size-28">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                <div className="gold-frame mx-auto aspect-square w-full max-w-[8.5rem] shrink-0 overflow-hidden rounded-xl bg-surface-muted sm:mx-0 sm:max-w-[9.5rem]">
                   {product.image_url ? (
                     <img
                       src={product.image_url}
@@ -231,8 +232,8 @@ export function ProductsPage() {
                 </div>
 
                 <div className="min-w-0 flex-1 space-y-3">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0 text-center sm:text-start">
                       <h3 className="truncate text-base font-extrabold text-obsidian">
                         {product.name_ar}
                       </h3>
@@ -241,7 +242,7 @@ export function ProductsPage() {
                         {product.unit_ar ? ` · ${product.unit_ar}` : ''}
                       </p>
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap justify-center gap-2 sm:justify-end">
                       <span
                         className={`rounded-md px-2.5 py-1 text-[11px] font-bold ${
                           product.is_featured
@@ -264,14 +265,14 @@ export function ProductsPage() {
                   </div>
 
                   {product.description_ar ? (
-                    <p className="line-clamp-2 text-sm text-ink-soft">
+                    <p className="line-clamp-2 text-center text-sm text-ink-soft sm:text-start">
                       {product.description_ar}
                     </p>
                   ) : null}
 
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <div className="flex items-end gap-2">
-                      <label className="block">
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-wrap items-end justify-center gap-2 sm:justify-start">
+                      <label className="block min-w-0 flex-1 sm:flex-none">
                         <span className="mb-1 block text-xs font-semibold text-muted">
                           السعر (د.ل)
                         </span>
@@ -283,27 +284,29 @@ export function ProductsPage() {
                               [product.id]: e.target.value,
                             }))
                           }
-                          className="w-32 rounded-md border border-border-subtle bg-surface-elevated px-3 py-2 text-sm tabular-nums text-charcoal focus:border-brand focus:outline-none"
+                          className="w-full min-w-[7.5rem] rounded-md border border-border-subtle bg-surface-elevated px-3 py-2 text-sm tabular-nums text-charcoal focus:border-brand focus:outline-none sm:w-32"
                           inputMode="decimal"
                         />
                       </label>
                       <Button
                         type="button"
                         variant="secondary"
+                        className="flex-1 sm:flex-none"
                         loading={priceSaving === product.id}
                         onClick={() => void savePrice(product)}
                       >
                         تحديث السعر
                       </Button>
-                      <p className="pb-2 text-xs text-muted tabular-nums">
+                      <p className="w-full pb-1 text-center text-xs text-muted tabular-nums sm:w-auto sm:pb-2 sm:text-start">
                         {formatLyd(Number(product.price) || 0)}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                       <Button
                         type="button"
                         variant="secondary"
+                        className="w-full sm:w-auto"
                         onClick={() => void toggleFlag(product, 'is_featured')}
                       >
                         {product.is_featured ? 'إلغاء التمييز' : 'تمييز'}
@@ -311,6 +314,7 @@ export function ProductsPage() {
                       <Button
                         type="button"
                         variant="secondary"
+                        className="w-full sm:w-auto"
                         onClick={() => void toggleFlag(product, 'in_stock')}
                       >
                         {product.in_stock ? 'غير متوفر' : 'متوفر'}
@@ -318,6 +322,7 @@ export function ProductsPage() {
                       <Button
                         type="button"
                         variant="secondary"
+                        className="w-full sm:w-auto"
                         onClick={() => {
                           setEditing(product)
                           setModalOpen(true)
@@ -329,7 +334,7 @@ export function ProductsPage() {
                       <Button
                         type="button"
                         variant="ghost"
-                        className="text-danger"
+                        className="w-full text-danger sm:w-auto"
                         onClick={() => setPendingDelete(product)}
                       >
                         <Trash2 className="size-4" />

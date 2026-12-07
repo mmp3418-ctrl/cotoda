@@ -159,7 +159,7 @@ export function PromosPage() {
         مباشرة. الترجمة الإنجليزية تُحدَّث تلقائياً عند الحفظ.
       </p>
 
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid gap-4 sm:gap-5 xl:grid-cols-2">
         {rows.map((row, index) => {
           const form = forms[row.id]
           if (!form) return null
@@ -175,9 +175,9 @@ export function PromosPage() {
               className="panel-surface reveal-up overflow-hidden"
               style={{ animationDelay: `${index * 70}ms` }}
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-5 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-4 py-3.5 sm:px-5 sm:py-4">
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex size-9 items-center justify-center rounded-md bg-brand text-sm font-extrabold text-matte tabular-nums">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand text-sm font-extrabold text-matte tabular-nums">
                     {row.slot_order}
                   </span>
                   <div className="min-w-0">
@@ -198,7 +198,7 @@ export function PromosPage() {
                 </span>
               </div>
 
-              <div className="space-y-4 p-5">
+              <div className="space-y-4 p-4 sm:p-5 lg:p-6">
                 <div>
                   <p className="mb-2 text-sm font-semibold text-charcoal">
                     صورة البطاقة
@@ -209,6 +209,7 @@ export function PromosPage() {
                     progress={upload.progress}
                     disabled={savingId === row.id}
                     error={upload.error}
+                    aspect="landscape"
                     onSelect={(file) => void handleImageSelect(row.id, file)}
                     onRemove={() => {
                       const prev = form.image_url
@@ -251,9 +252,10 @@ export function PromosPage() {
                   disabled={savingId === row.id || upload.uploading}
                 />
 
-                <div className="flex justify-end pt-1">
+                <div className="flex justify-stretch pt-1 sm:justify-end">
                   <Button
                     type="button"
+                    className="w-full sm:w-auto"
                     loading={savingId === row.id}
                     disabled={upload.uploading}
                     onClick={() => void handleSave(row.id)}

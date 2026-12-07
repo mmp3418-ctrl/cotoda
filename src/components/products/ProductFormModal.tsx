@@ -220,8 +220,8 @@ export function ProductFormModal({
         aria-labelledby={titleId}
         className="panel-surface relative z-10 flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden sm:rounded-xl"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-5 py-4">
-          <h2 id={titleId} className="text-lg font-extrabold text-obsidian">
+        <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-4 py-3.5 sm:px-5 sm:py-4">
+          <h2 id={titleId} className="text-base font-extrabold text-obsidian sm:text-lg">
             {product ? 'تعديل المنتج' : 'إضافة منتج جديد'}
           </h2>
           <button
@@ -240,7 +240,7 @@ export function ProductFormModal({
           className="flex min-h-0 flex-1 flex-col"
           noValidate
         >
-          <div className="space-y-4 overflow-y-auto px-5 py-4">
+          <div className="space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
             <p className="rounded-lg border border-brand/25 bg-highlight px-3 py-2 text-xs font-medium text-ink-soft">
               أدخل البيانات بالعربية فقط — النسخة الإنجليزية تُحدَّث تلقائياً عند
               الحفظ.
@@ -346,6 +346,7 @@ export function ProductFormModal({
                 progress={progress}
                 disabled={saving}
                 error={uploadError}
+                aspect="square"
                 onSelect={(file) => void handleImageSelect(file)}
                 onRemove={() => {
                   const prev = form.image_url
@@ -356,16 +357,22 @@ export function ProductFormModal({
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-end gap-2 border-t border-border-subtle px-5 py-4">
+          <div className="flex flex-col-reverse gap-2 border-t border-border-subtle px-4 py-4 sm:flex-row sm:flex-wrap sm:justify-end sm:px-5">
             <Button
               type="button"
               variant="secondary"
+              className="w-full sm:w-auto"
               disabled={saving || uploading}
               onClick={onClose}
             >
               إلغاء
             </Button>
-            <Button type="submit" loading={saving} disabled={uploading}>
+            <Button
+              type="submit"
+              className="w-full sm:w-auto"
+              loading={saving}
+              disabled={uploading}
+            >
               حفظ المنتج
             </Button>
           </div>

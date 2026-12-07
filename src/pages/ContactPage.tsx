@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+﻿import { useCallback, useEffect, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { TextField } from '@/components/ui/Field'
@@ -164,12 +164,12 @@ export function ContactPage() {
     )
 
   return (
-    <form onSubmit={handleSave} className="space-y-6" noValidate>
+    <form onSubmit={handleSave} className="space-y-4 sm:space-y-6" noValidate>
       <section className="panel-surface overflow-hidden border-brand/40">
         <div className="brand-bar h-1 w-full" />
-        <div className="flex items-center gap-3 border-b border-border-subtle px-5 py-4">
-          <span className="h-8 w-1.5 rounded-full accent-rail" />
-          <div>
+        <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3.5 sm:px-5 sm:py-4">
+          <span className="h-8 w-1.5 shrink-0 rounded-full accent-rail" />
+          <div className="min-w-0">
             <h2 className="text-base font-extrabold text-obsidian">
               رقم واتساب استقبال الطلبات
             </h2>
@@ -178,7 +178,7 @@ export function ContactPage() {
             </p>
           </div>
         </div>
-        <div className="grid gap-4 p-5 sm:grid-cols-2">
+        <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-5 lg:p-6">
           <TextField
             label="الرقم الدولي (للتوجيه)"
             value={form.order_whatsapp_number}
@@ -198,7 +198,7 @@ export function ContactPage() {
       </section>
 
       <section className="panel-surface overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-4 py-3.5 sm:px-5 sm:py-4">
           <div className="flex items-center gap-3">
             <span className="h-8 w-1.5 rounded-full accent-rail" />
             <h2 className="text-base font-extrabold text-obsidian">
@@ -224,7 +224,7 @@ export function ContactPage() {
             إضافة واتساب
           </Button>
         </div>
-        <div className="space-y-4 p-5">
+        <div className="space-y-4 p-4 sm:p-5 lg:p-6">
           {form.whatsapp_numbers.length === 0 ? (
             <p className="text-sm text-muted">لا توجد أرقام واتساب إضافية.</p>
           ) : (
@@ -288,7 +288,7 @@ export function ContactPage() {
       </section>
 
       <section className="panel-surface overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-4 py-3.5 sm:px-5 sm:py-4">
           <div className="flex items-center gap-3">
             <span className="h-8 w-1.5 rounded-full accent-rail" />
             <h2 className="text-base font-extrabold text-obsidian">
@@ -309,7 +309,7 @@ export function ContactPage() {
             إضافة هاتف
           </Button>
         </div>
-        <div className="space-y-4 p-5">
+        <div className="space-y-4 p-4 sm:p-5 lg:p-6">
           {form.phone_numbers.length === 0 ? (
             <p className="text-sm text-muted">لا توجد أرقام هاتف.</p>
           ) : (
@@ -362,13 +362,13 @@ export function ContactPage() {
       </section>
 
       <section className="panel-surface overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-border-subtle px-5 py-4">
+        <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3.5 sm:px-5 sm:py-4">
           <span className="h-8 w-1.5 rounded-full accent-rail" />
           <h2 className="text-base font-extrabold text-obsidian">
             الموقع وساعات العمل
           </h2>
         </div>
-        <div className="grid gap-4 p-5">
+        <div className="grid gap-4 p-4 sm:p-5 lg:p-6">
           <TextField
             label="العنوان"
             value={form.address_ar}
@@ -400,11 +400,16 @@ export function ContactPage() {
         </div>
       </section>
 
-      <div className="flex justify-end">
-        <Button type="submit" loading={saving}>
+      <div className="flex justify-stretch sm:justify-end">
+        <Button
+          type="submit"
+          className="w-full sm:w-auto"
+          loading={saving}
+        >
           حفظ إعدادات التواصل
         </Button>
       </div>
     </form>
   )
 }
+

@@ -19,7 +19,7 @@ const titles: Record<string, { title: string; subtitle?: string }> = {
   },
   '/content': {
     title: 'محتوى الصفحة الرئيسية وهدفنا',
-    subtitle: 'عدّل نصوص الواجهة الرئيسية والرؤية والرسالة والقيم',
+    subtitle: 'صورة الخلفية، نصوص الواجهة، والرؤية والرسالة والقيم',
   },
   '/contact': {
     title: 'إعدادات التواصل ورقم استقبال الطلبات',
@@ -33,15 +33,15 @@ export function AdminLayout() {
   const meta = titles[pathname] ?? titles['/']
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen min-w-0 overflow-x-hidden">
       <Sidebar open={open} onClose={() => setOpen(false)} />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
         <Topbar
           title={meta.title}
           subtitle={meta.subtitle}
           onMenu={() => setOpen(true)}
         />
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="min-w-0 flex-1 px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
           <Outlet />
         </main>
       </div>

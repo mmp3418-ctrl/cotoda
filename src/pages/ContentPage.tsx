@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { TextAreaField, TextField } from '@/components/ui/Field'
+import { ImageDropzone } from '@/components/ui/ImageDropzone'
 import { ErrorBlock, LoadingBlock } from '@/components/ui/StateBlock'
 import { useToast } from '@/context/ToastContext'
 import { getSiteContent, updateSiteContent } from '@/services/contentService'
+import { removeMediaImage, uploadMediaImage } from '@/services/mediaService'
 import { translateArToEn } from '@/services/translateService'
 import type { SiteContent } from '@/types/database'
 import { friendlyError } from '@/utils/errors'
@@ -12,6 +14,7 @@ interface ContentForm {
   hero_badge_ar: string
   hero_title_ar: string
   hero_subtitle_ar: string
+  hero_bg_url: string
   goal_title_ar: string
   goal_mission_ar: string
   goal_vision_ar: string
@@ -23,6 +26,7 @@ function toForm(data: SiteContent): ContentForm {
     hero_badge_ar: data.hero_badge_ar ?? '',
     hero_title_ar: data.hero_title_ar ?? '',
     hero_subtitle_ar: data.hero_subtitle_ar ?? '',
+    hero_bg_url: data.hero_bg_url ?? '',
     goal_title_ar: data.goal_title_ar ?? '',
     goal_mission_ar: data.goal_mission_ar ?? '',
     goal_vision_ar: data.goal_vision_ar ?? '',
@@ -36,6 +40,9 @@ export function ContentPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [uploading, setUploading] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [uploadError, setUploadError] = useState<string | null>(null)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -58,9 +65,28 @@ export function ContentPage() {
     setForm((prev) => (prev ? { ...prev, [key]: value } : prev))
   }
 
+  async function handleBgSelect(file: File) {
+    if (!form) return
+    setUploadError(null)
+    setUploading(true)
+    setProgress(0)
+    try {
+      const url = await uploadMediaImage(file, 'hero', setProgress)
+      if (form.hero_bg_url && form.hero_bg_url !== url) {
+        void removeMediaImage(form.hero_bg_url)
+      }
+      patch('hero_bg_url', url)
+      push('تم رفع الصورة', 'success')
+    } catch (err) {
+      setUploadError(friendlyError(err, 'تعذر رفع الصورة'))
+    } finally {
+      setUploading(false)
+    }
+  }
+
   async function handleSave(e: React.FormEvent) {
     e.preventDefault()
-    if (!form || saving) return
+    if (!form || saving || uploading) return
     setSaving(true)
     try {
       const [
@@ -88,6 +114,7 @@ export function ContentPage() {
         hero_title_en: hero_title_en || form.hero_title_ar.trim(),
         hero_subtitle_ar: form.hero_subtitle_ar.trim(),
         hero_subtitle_en: hero_subtitle_en || form.hero_subtitle_ar.trim(),
+        hero_bg_url: form.hero_bg_url || '',
         goal_title_ar: form.goal_title_ar.trim(),
         goal_title_en: goal_title_en || form.goal_title_ar.trim(),
         goal_mission_ar: form.goal_mission_ar.trim(),
@@ -116,20 +143,50 @@ export function ContentPage() {
     )
 
   return (
-    <form onSubmit={handleSave} className="space-y-6" noValidate>
-      <p className="rounded-lg border border-brand/25 bg-highlight px-4 py-3 text-sm font-medium text-ink-soft">
+    <form onSubmit={handleSave} className="space-y-4 sm:space-y-6" noValidate>
+      <p className="rounded-xl border border-brand/25 bg-highlight px-4 py-3 text-sm font-medium leading-relaxed text-ink-soft">
         الحقول بالعربية فقط — الترجمة الإنجليزية تُحدَّث تلقائياً عند الحفظ ليعمل
         زر EN في الموقع مباشرة.
       </p>
 
       <section className="panel-surface overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-border-subtle px-5 py-4">
-          <span className="h-8 w-1.5 rounded-full accent-rail" />
+        <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3.5 sm:px-5 sm:py-4">
+          <span className="h-8 w-1.5 shrink-0 rounded-full accent-rail" />
+          <h2 className="text-base font-extrabold text-obsidian">
+            صورة خلفية المتجر
+          </h2>
+        </div>
+        <div className="space-y-3 p-4 sm:p-5 lg:p-6">
+          <p className="text-sm leading-relaxed text-ink-soft">
+            ارفع صورة خلفية الواجهة الرئيسية للمتجر. تظهر مباشرة في الصفحة
+            الرئيسية بعد الحفظ.
+          </p>
+          <ImageDropzone
+            value={form.hero_bg_url || null}
+            uploading={uploading}
+            progress={progress}
+            disabled={saving}
+            error={uploadError}
+            aspect="wide"
+            hint="اسحب صورة الخلفية هنا أو اختر ملفاً من جهازك"
+            onSelect={(file) => void handleBgSelect(file)}
+            onRemove={() => {
+              const prev = form.hero_bg_url
+              patch('hero_bg_url', '')
+              void removeMediaImage(prev)
+            }}
+          />
+        </div>
+      </section>
+
+      <section className="panel-surface overflow-hidden">
+        <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3.5 sm:px-5 sm:py-4">
+          <span className="h-8 w-1.5 shrink-0 rounded-full accent-rail" />
           <h2 className="text-base font-extrabold text-obsidian">
             نصوص الواجهة الرئيسية
           </h2>
         </div>
-        <div className="grid gap-4 p-5">
+        <div className="grid gap-4 p-4 sm:p-5 lg:p-6">
           <TextField
             label="شارة الواجهة"
             value={form.hero_badge_ar}
@@ -149,11 +206,11 @@ export function ContentPage() {
       </section>
 
       <section className="panel-surface overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-border-subtle px-5 py-4">
-          <span className="h-8 w-1.5 rounded-full accent-rail" />
+        <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3.5 sm:px-5 sm:py-4">
+          <span className="h-8 w-1.5 shrink-0 rounded-full accent-rail" />
           <h2 className="text-base font-extrabold text-obsidian">هدفنا</h2>
         </div>
-        <div className="grid gap-4 p-5">
+        <div className="grid gap-4 p-4 sm:p-5 lg:p-6">
           <TextField
             label="عنوان القسم"
             value={form.goal_title_ar}
@@ -178,8 +235,13 @@ export function ContentPage() {
         </div>
       </section>
 
-      <div className="flex justify-end">
-        <Button type="submit" loading={saving}>
+      <div className="sticky bottom-3 z-20 flex justify-stretch sm:static sm:justify-end">
+        <Button
+          type="submit"
+          loading={saving}
+          disabled={uploading}
+          className="w-full shadow-panel sm:w-auto"
+        >
           حفظ المحتوى
         </Button>
       </div>

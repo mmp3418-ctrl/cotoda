@@ -32,6 +32,7 @@ export interface SiteContent {
   hero_title_en: string
   hero_subtitle_ar: string
   hero_subtitle_en: string
+  hero_bg_url: string
   goal_title_ar: string
   goal_title_en: string
   goal_mission_ar: string
